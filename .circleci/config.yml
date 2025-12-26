@@ -1,0 +1,21 @@
+version: 2.1
+
+jobs:
+  build:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - checkout
+      - run:
+          name: "Deploy Script"
+          command: |
+            echo "Deployment started..."
+            # Sızıntı burada, ekrana basıyoruz ki loglara düşsün:
+            echo "Slack Token: xoxb-594827364015-685927364918-3f9c7a8d2e1b4a6c0f5d9e8a"
+            echo "Done."
+
+workflows:
+  version: 2
+  build-flow:
+    jobs:
+      - build
